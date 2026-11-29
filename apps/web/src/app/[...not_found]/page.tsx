@@ -1,21 +1,13 @@
 import { NotFoundPageContent } from '@/pageComponents/notFoundPage'
-import { getLanguageFromCookie } from '@/util/LanguageContext/LanguageCookie'
 import { get404PageContent } from '@/util/sanity'
 import { Metadata } from 'next'
 import { cookies } from 'next/headers'
 import { title } from 'process'
 
 export async function generateMetadata() {
-  const language = await getLanguageFromCookie()
 
-  if (language == "en") {
-    return {
-      title: "Page not found | Hulen Bergen",
-    }
-  } else {
-    return {
-      title: "Side ikke funnet | Hulen Bergen",
-    }
+  return {
+    title: "Side ikke funnet | Hulen Bergen",
   }
 
 }
