@@ -43,14 +43,6 @@ const PhoneInputWrapper = styled('div')(({ theme: _theme }) => ({
     borderRadius: '4px',
     outline: 0,
   },
-  // Trying to get border to behave as other inputs when in focus
-  // '& .iti__tel-input:focus': {
-  //   width: '100%',
-  //   height: '100%',
-  //   borderWidth: '3px',
-  //   borderColor: hulen_yellow_text,
-  //   padding: '16px 26px 16px 12px',
-  // },
   '& .iti__country-container': {
     marginLeft: '2px',
   },
