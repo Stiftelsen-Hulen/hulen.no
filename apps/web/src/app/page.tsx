@@ -1,6 +1,11 @@
 import { HulenPortableText } from '@/components/sanity'
 import { getHomePageContent } from '@/util/sanity'
 
+export const metadata = {
+  title: "Hjemmeside | Hulen",
+  description: "Kort om Hulen, åpningstider og videre informasjon" 
+}
+
 export default async function HomePage() {
   const data = await getHomePageContent()
 
