@@ -1,13 +1,9 @@
 import { TicketPageContent } from '@/pageComponents/ticketPage'
 
 
-export async function generateMetadata() {
-
-  return { 
-    title: "Billetter | Hulen Bergen",
-    description: "Informasjon om billeter og kommendene hendelser i Hulen"
-  }
-
+export const metadata = {
+  title: "Billetter | Hulen Bergen",
+  description: "Informasjon om billeter og kommendene hendelser på Hulen"
 }
 
 

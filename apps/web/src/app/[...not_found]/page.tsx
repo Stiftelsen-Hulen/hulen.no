@@ -4,12 +4,9 @@ import { Metadata } from 'next'
 import { cookies } from 'next/headers'
 import { title } from 'process'
 
-export async function generateMetadata() {
-
-  return {
-    title: "Side ikke funnet | Hulen Bergen",
-  }
-
+export const metadata = {
+  title: "Side ikke funnet | Hulen Bergen",
+  description: "Oida, ser ikke ut som om denne siden befinner seg i Hulen"
 }
 
 export default async function Not_Found() {

@@ -1,12 +1,9 @@
 import { JoinUsPageContent } from '@/pageComponents/joinUsPage'
 import { getJoinUsPageContent } from '@/util/sanity'
 
-export async function generateMetadata() {
-
-  return { 
-    title: "Frivilig | Hulen Bergen",
-  }
-
+export const metadata = {
+  title: "Bli frivilig | Hulen Bergen",
+  description: "Kontaktinformasjon og muligheter for frivilig arbeid på Hulen"
 }
 
 export default async function JoinUsPage() {

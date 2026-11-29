@@ -1,6 +1,11 @@
 import { AvailabilitySection } from '@/pageComponents/infoPage'
 import { getAvailabilityPageContent } from '@/util/sanity'
 
+export const metadata = {
+  title: "Tilgjengelighet | Hulen",
+  description: "Hulen er for alle, her finner du informasjon om tilgjengelighet"
+}
+
 export default async function TilgjengelighetPage() {
   const data = await getAvailabilityPageContent()
 

@@ -1,6 +1,10 @@
 import { HulenPortableText } from '@/components/sanity'
 import { getAboutUsContent } from '@/util/sanity'
 
+export const metadata = {
+  title: "Om oss | Hulen",
+}
+
 export default async function AboutUsPage() {
   const data = await getAboutUsContent()
 
