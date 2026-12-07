@@ -11,6 +11,7 @@ allowBuilds:
 # Why: package.json then shows exactly what is installed, and every upgrade is a
 # deliberate change that someone reviews in a pull request. Together with
 # minimumReleaseAge below, this protects us against supply-chain attacks.
+# This might not be relevant in future, perhaps rapid updates with dependabot is more useful if rapider security is needed
 saveExact: true
 # Supply-chain protection (e.g. the Shai-Hulud worm): only install versions published at least 48h ago
 # This usually gives the ecosystem time to react if something malicious is applied
