@@ -1,0 +1,15 @@
+{
+  // Format with Prettier when you save. Prettier uses the app's own installed version and the
+  // nearest .prettierrc.json (apps/cms and apps/web each have one).
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+
+  // When you save, also apply ESLint's automatic fixes (for example, delete unused imports).
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  // Run ESLint from each app's own folder, so apps/cms uses its ESLint 10 and its config, and
+  // apps/web its ESLint 9 and its config. (No ESLint is installed at the repo root.)
+  "eslint.workingDirectories": [{ "mode": "auto" }]
+}

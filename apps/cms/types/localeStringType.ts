@@ -1,4 +1,4 @@
-export type localeStringType = {
-    en: string;
-    no: string;
+export interface localeStringType {
+  en: string
+  no: string
 }

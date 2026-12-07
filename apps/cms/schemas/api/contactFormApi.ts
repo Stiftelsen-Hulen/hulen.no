@@ -1,4 +1,4 @@
-import { Rule } from 'sanity'
+import type { Rule } from 'sanity'
 
 export default {
   type: 'document',
@@ -26,9 +26,8 @@ export default {
           type: 'localeString',
           name: 'error',
           title: 'Sent Email Failure',
-        }
-
-      ]
+        },
+      ],
     },
-  ]
+  ],
 }

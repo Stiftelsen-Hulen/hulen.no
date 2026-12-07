@@ -1,4 +1,4 @@
-import { Rule } from 'sanity'
+import type { Rule } from 'sanity'
 
 export default {
   title: 'Tilgjengelighet (Availability)',
@@ -52,7 +52,7 @@ export default {
     },
     prepare({ title, language }: { title?: string; language?: string }) {
       return {
-        title: title || 'Tilgjengelighet (Availability)',
+        title: title ?? 'Tilgjengelighet (Availability)',
         subtitle: language ? language.toUpperCase() : undefined,
       }
     },

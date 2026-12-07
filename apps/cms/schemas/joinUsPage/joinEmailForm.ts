@@ -1,4 +1,4 @@
-import { Rule } from 'sanity'
+import type { Rule } from 'sanity'
 
 export default {
   type: 'object',
@@ -16,7 +16,6 @@ export default {
       name: 'emailFormLabel',
       title: 'Epostetikett (Email Label)',
       validation: (rule: Rule) => rule.required(),
-
     },
     {
       type: 'localeString',

@@ -1,11 +1,12 @@
-import { defineConfig, Rule } from 'sanity'
+import type { Rule } from 'sanity'
+import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { visionTool } from '@sanity/vision'
 import { documentInternationalization } from '@sanity/document-internationalization'
 import { schemaTypes } from './schemas'
 
 export const supportedLanguages = [
-  { id: 'en', title: 'English', longTitle: 'Engelsk (English)', },
+  { id: 'en', title: 'English', longTitle: 'Engelsk (English)' },
   { id: 'no', title: 'Norwegian', longTitle: 'Norsk (Norwegian)', isDefault: true },
 ]
 
@@ -19,17 +20,17 @@ const localeString = {
   fieldsets: [
     {
       title: 'Oversettelser (Translations)',
-      name: 'translations'
-    }
+      name: 'translations',
+    },
   ],
   // Dynamically define one field per language
-  fields: supportedLanguages.map(lang => ({
+  fields: supportedLanguages.map((lang) => ({
     title: lang.longTitle,
     name: lang.id,
     type: 'string',
     fieldset: lang.isDefault ? null : 'translations',
-    validation: (rule: Rule) => rule.required()
-  }))
+    validation: (rule: Rule) => rule.required(),
+  })),
 }
 
 const localeBlock = {
@@ -42,52 +43,59 @@ const localeBlock = {
   fieldsets: [
     {
       title: 'Oversettelser (Translations)',
-      name: 'translations'
-    }
+      name: 'translations',
+    },
   ],
   // Dynamically define one field per language
-  fields: supportedLanguages.map(lang => ({
+  fields: supportedLanguages.map((lang) => ({
     title: lang.longTitle,
     name: lang.id,
     type: 'array',
     of: [{ type: 'block' }, { type: 'localeImage' }],
     fieldset: lang.isDefault ? null : 'translations',
-    validation: (rule: Rule) => rule.required()
-  }))
+    validation: (rule: Rule) => rule.required(),
+  })),
 }
 
 const localeImage = {
-  title: "Localized Image",
+  title: 'Localized Image',
   name: 'localeImage',
   type: 'object',
-  fields: [{
-    title: 'image',
-    name: 'Image',
-    type: 'image',
-  }, {
-    title: 'Alternativ Tekst (Alt Text)',
-    type: "string",
-    name: "altText",
-    description: "Accessabillity text describing the image in case the image is missing or doesn't render"
-  },
-  {
-    type: 'string',
-    description: 'Adding a url here will transform the entire image into a clickable link. If linking internally (at hulen.no), you only need to add f.ex "/contactUs". If linking externally, you need the full https://google.com type link',
-    name: "linkUrl",
-  }]
-
+  fields: [
+    {
+      title: 'image',
+      name: 'Image',
+      type: 'image',
+    },
+    {
+      title: 'Alternativ Tekst (Alt Text)',
+      type: 'string',
+      name: 'altText',
+      description:
+        "Accessabillity text describing the image in case the image is missing or doesn't render",
+    },
+    {
+      type: 'string',
+      description:
+        'Adding a url here will transform the entire image into a clickable link. If linking internally (at hulen.no), you only need to add f.ex "/contactUs". If linking externally, you need the full https://google.com type link',
+      name: 'linkUrl',
+    },
+  ],
 }
 
 const imageWithLocaleAlt = {
   type: 'image',
   name: 'imageWithLocaleAlt',
   title: 'Bilde (Image)',
-  fields: [{
-    title: 'Alternativ Tekst (Alt Text)',
-    name: "altText",
-    type: "localeString",
-    description: "Accessabillity text describing the image in case the image is missing or doesn't render"
-  }]
+  fields: [
+    {
+      title: 'Alternativ Tekst (Alt Text)',
+      name: 'altText',
+      type: 'localeString',
+      description:
+        "Accessabillity text describing the image in case the image is missing or doesn't render",
+    },
+  ],
 }
 
 export default defineConfig({
@@ -107,12 +115,6 @@ export default defineConfig({
   ],
 
   schema: {
-    types: [
-      localeString,
-      localeBlock,
-      localeImage,
-      imageWithLocaleAlt,
-      ...schemaTypes
-    ]
-  }
+    types: [localeString, localeBlock, localeImage, imageWithLocaleAlt, ...schemaTypes],
+  },
 })

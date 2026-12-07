@@ -1,4 +1,4 @@
-import { Rule } from 'sanity'
+import type { Rule } from 'sanity'
 
 export default {
   title: 'Stilling (Position)',

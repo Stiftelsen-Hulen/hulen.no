@@ -1,30 +1,34 @@
+// TypeScript settings for the Sanity Studio (apps/cms).
+//
+// TypeScript checks that every value is used the way its type allows, for example that you do not
+// read a field from something that may be undefined. Run it from the repo root with
+//   pnpm --filter hulen_cms typecheck     (or `pnpm typecheck`, which checks every app that has it)
+// Sanity's dev server and build do not type-check, so a type error does not stop the studio from
+// starting. Your editor shows the same errors while you type.
+//
+// TypeScript 6 already defaults to modern settings (module "esnext", moduleResolution "bundler",
+// a recent target, esModuleInterop, ...). Only options that change a default are listed below,
+// plus "strict", because it is the one every developer should see written out.
+//
 {
   "compilerOptions": {
-    "target": "ES2017",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
-    "allowJs": true,
-    "skipLibCheck": true,
     "strict": true,
-    "forceConsistentCasingInFileNames": true,
+
+    // Only check. Sanity's own build turns the code into JavaScript.
     "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
+
+    // Do not type-check the libraries in node_modules: they would add 5 errors that are not ours.
+    "skipLibCheck": true,
+
+    // Sanity's bundler compiles each file on its own. Report code that only works when the whole
+    // program is compiled together.
     "isolatedModules": true,
-    "jsx": "preserve",
-    "incremental": true
+
+    // list[0] may be undefined (the list can be empty): TypeScript makes you say what happens then.
+    "noUncheckedIndexedAccess": true,
+
+    // A function that returns a value must return one on every path, not fall off the end.
+    "noImplicitReturns": true
   },
-  "include": [
-    "**/*.ts",
-    "**/*.tsx",
-    "schemas/footer"
-  ],
-  "exclude": [
-    "node_modules"
-  ]
+  "include": ["**/*.ts"]
 }

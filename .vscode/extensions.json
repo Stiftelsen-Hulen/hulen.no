@@ -1,0 +1,5 @@
+{
+  // VS Code offers to install these when you open the repo.
+  // ESLint shows lint problems while you type, Prettier formats the file when you save.
+  "recommendations": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"]
+}

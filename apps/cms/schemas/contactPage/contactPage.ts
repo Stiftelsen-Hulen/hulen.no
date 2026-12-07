@@ -1,4 +1,4 @@
-import { Rule } from 'sanity'
+import type { Rule } from 'sanity'
 
 //This is the schema for the contact page. There is only this, so we bundle everything into it
 export default {

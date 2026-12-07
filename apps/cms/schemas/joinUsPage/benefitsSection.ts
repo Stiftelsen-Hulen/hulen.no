@@ -1,4 +1,4 @@
-import { Rule } from 'sanity'
+import type { Rule } from 'sanity'
 
 export default {
   title: 'Fordeler (Benefits)',
@@ -6,7 +6,12 @@ export default {
   name: 'benefitsSection',
   description: 'List out the benefits of Hulen here',
   fields: [
-    { title: 'Tittel (Header)', name: 'header', type: 'localeString', validation: (rule: Rule) => rule.required() },
+    {
+      title: 'Tittel (Header)',
+      name: 'header',
+      type: 'localeString',
+      validation: (rule: Rule) => rule.required(),
+    },
     {
       title: 'Ikon (Icon)',
       type: 'image',
