@@ -7,6 +7,11 @@ allowBuilds:
 # Normally we would ban install scripts from packages because those arent really needed and mostly used for nefarious purposes
 # But apparently next image kinda needs it to work locally, I dunno might not be an issue after packages are updated 11.10.2026 note
   sharp: false 
+# Save exact versions ("6.27.0", not "^6.27.0") when someone runs `pnpm add`.
+# Why: package.json then shows exactly what is installed, and every upgrade is a
+# deliberate change that someone reviews in a pull request. Together with
+# minimumReleaseAge below, this protects us against supply-chain attacks.
+saveExact: true
 # Supply-chain protection (e.g. the Shai-Hulud worm): only install versions published at least 48h ago
 # This usually gives the ecosystem time to react if something malicious is applied
 minimumReleaseAge: 2880
