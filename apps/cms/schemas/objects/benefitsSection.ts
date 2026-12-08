@@ -1,29 +1,28 @@
-import type { Rule } from 'sanity'
+import { defineField, defineType } from 'sanity'
 
-export default {
+export const benefitsSection = defineType({
   title: 'Fordeler (Benefits)',
   type: 'object',
   name: 'benefitsSection',
   description: 'List out the benefits of Hulen here',
   fields: [
-    {
+    defineField({
       title: 'Tittel (Header)',
       name: 'header',
       type: 'localeString',
-      validation: (rule: Rule) => rule.required(),
-    },
-    {
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       title: 'Ikon (Icon)',
       type: 'image',
-      image: 'icon',
       name: 'descImage',
       description: 'The icon to display. Please only upload svg icons here',
-    },
-    {
+    }),
+    defineField({
       type: 'localeBlock',
       name: 'content',
       title: 'Innhold (Content)',
-      validation: (rule: Rule) => rule.required(),
-    },
+      validation: (rule) => rule.required(),
+    }),
   ],
-}
+})

@@ -1,7 +1,7 @@
-import type { Rule } from 'sanity'
+import { defineArrayMember, defineField, defineType } from 'sanity'
 import { supportedLanguages } from '../languages'
 
-export default {
+export const localeBlock = defineType({
   title: 'Localized BlockContent',
   name: 'localeBlock',
   type: 'object',
@@ -13,12 +13,14 @@ export default {
     },
   ],
 
-  fields: supportedLanguages.map((lang) => ({
-    title: lang.longTitle,
-    name: lang.id,
-    type: 'array',
-    of: [{ type: 'block' }, { type: 'localeImage' }],
-    fieldset: lang.isDefault ? null : 'translations',
-    validation: (rule: Rule) => rule.required(),
-  })),
-}
+  fields: supportedLanguages.map((lang) =>
+    defineField({
+      title: lang.longTitle,
+      name: lang.id,
+      type: 'array',
+      of: [defineArrayMember({ type: 'block' }), defineArrayMember({ type: 'localeImage' })],
+      fieldset: lang.isDefault ? undefined : 'translations',
+      validation: (rule) => rule.required(),
+    }),
+  ),
+})

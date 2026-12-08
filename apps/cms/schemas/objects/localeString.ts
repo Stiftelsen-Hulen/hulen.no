@@ -1,7 +1,7 @@
-import type { Rule } from 'sanity'
+import { defineField, defineType } from 'sanity'
 import { supportedLanguages } from '../languages'
 
-export default {
+export const localeString = defineType({
   title: 'Localized string',
   name: 'localeString',
   type: 'object',
@@ -15,11 +15,13 @@ export default {
     },
   ],
   // Dynamically define one field per language
-  fields: supportedLanguages.map((lang) => ({
-    title: lang.longTitle,
-    name: lang.id,
-    type: 'string',
-    fieldset: lang.isDefault ? null : 'translations',
-    validation: (rule: Rule) => rule.required(),
-  })),
-}
+  fields: supportedLanguages.map((lang) =>
+    defineField({
+      title: lang.longTitle,
+      name: lang.id,
+      type: 'string',
+      fieldset: lang.isDefault ? undefined : 'translations',
+      validation: (rule) => rule.required(),
+    }),
+  ),
+})
