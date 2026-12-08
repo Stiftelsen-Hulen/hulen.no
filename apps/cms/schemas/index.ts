@@ -1,26 +1,41 @@
-import availabilityPage from './availabilityPage/availabilityPage'
-import contactPage from './contactPage/contactPage'
-import footer from './footer/footer'
-import benefitsSection from './joinUsPage/benefitsSection'
-import joinSection from './joinUsPage/joinSection'
-import joinUsPage from './joinUsPage/joinUsPage'
-import positionButtons from './joinUsPage/positionButtons'
-import positionDescriptionSection from './joinUsPage/positionDescriptionSection'
-import positionEl from './joinUsPage/positionEl'
-import navBar from './navigation/navBar'
-import navElement from './navigation/navElement'
-import notFound from './notFound/notFound'
-import dictionaryContactInfo from './objects/dictionaryContactInfo'
-import positionType from './objects/positionType'
+// Every content type the studio knows. sanity.config.ts registers this list; a type that is not in
+// it does not exist for the studio, even if its file is here.
+//
+// The files are sorted by kind, and each file is named after the type it defines (its `name`):
+//   documents/  things editors see as lists in the studio and create, edit and publish on their own
+//               (pages, footer, navbar, ...).
+//   objects/    pieces that only exist inside a document (a position, a form, a translated text).
+//   validation/ helpers for custom validation rules.
+import localeString from './objects/localeString'
+import localeBlock from './objects/localeBlock'
+import localeImage from './objects/localeImage'
+import imageWithLocaleAlt from './objects/imageWithLocaleAlt'
+import availabilityPage from './documents/availabilityPage'
+import contactPage from './documents/contactPage'
+import footer from './documents/footerElements'
+import benefitsSection from './objects/benefitsSection'
+import joinSection from './objects/joinUsSection'
+import joinUsPage from './documents/joinUsPage'
+import positionButtons from './objects/joinUsNavButton'
+import positionDescriptionSection from './objects/positionPreface'
+import positionEl from './objects/positionEl'
+import navBar from './documents/navBarProps'
+import navElement from './objects/navElement'
+import notFound from './documents/notFoundPage'
+import dictionaryContactInfo from './objects/contactInfo'
 import techCategory from './objects/techCategory'
-import pageContent from './pages/pageContent'
-import techInfo from './techInfo/techInfo'
-import translationObjects from './translationObject/translationObject'
-import guardianInfo from './guardianInfo/guardianInfo'
-import joinEmailForm from './joinUsPage/joinEmailForm'
-import joinEmailFormApi from './api/contactFormApi'
+import pageContent from './documents/pageProps'
+import techInfo from './documents/techInfo'
+import translationObjects from './documents/translationObject'
+import guardianInfo from './documents/guardianInfo'
+import joinEmailForm from './objects/joinEmailForm'
+import joinEmailFormApi from './documents/joinEmailFormApi'
 
 export const schemaTypes = [
+  localeString,
+  localeBlock,
+  localeImage,
+  imageWithLocaleAlt,
   availabilityPage,
   navBar,
   navElement,
@@ -35,7 +50,6 @@ export const schemaTypes = [
   joinEmailFormApi,
   joinSection,
   joinUsPage,
-  positionType,
   techCategory,
   techInfo,
   translationObjects,
