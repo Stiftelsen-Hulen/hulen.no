@@ -45,3 +45,6 @@ next-env.d.ts
 .sanity
 .dist
 dist
+
+# Dataset backups made by scripts/dataset.ts. They hold all content, drafts included: never commit.
+/snapshots/

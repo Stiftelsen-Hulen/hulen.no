@@ -1,12 +1,15 @@
 {
   "name": "hulen_cms",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "sanity dev",
     "preview": "sanity preview",
     "build": "sanity build",
-    "deploy": "sanity deploy",
-    "login": "sanity login",
+    "studio:deploy": "node scripts/deploy.ts",
+    "dataset:snapshot": "node scripts/dataset.ts snapshot",
+    "dataset:copy-production-to-development": "node scripts/dataset.ts copy-production-to-development",
+    "dataset:restore-development": "node scripts/dataset.ts restore-development",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix",
     "format": "prettier . --write",

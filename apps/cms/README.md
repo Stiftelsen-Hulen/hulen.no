@@ -26,24 +26,102 @@ git clone https://github.com/Daedalusish/hulen_sanity.git
 npm install
 ```
 
-4. Copy the example envfile:
+4. Create your `.env` file, from the repo root:
 
 ```bash
-cp .env.example .env
+cp apps/cms/.env.example apps/cms/.env
 ```
 
-5. Edit the credentials in `.env`.
-   Edit the `.env` file.
+5. Fill in `apps/cms/.env`. It has two settings:
+   - `SANITY_STUDIO_PROJECT_ID`: which Sanity project the studio works on. Log in to
+     [sanity.io/manage](https://www.sanity.io/manage), select the **Hulen** project and copy the
+     **Project ID**. Until this is set, the studio and every `sanity` command stop with an error
+     that tells you to do this step.
+   - `SANITY_STUDIO_DATASET`: leave it commented out. Your studio then uses `development`, the
+     shared test copy of the content, never the live website. See
+     [Datasets](#datasets-development-and-production).
 
-   Replace the placeholders with the appropriate credentials. SANITY_STUDIO_PROJECT_ID is found by logging in to [Sanity.io](https://www.sanity.io), navigate to the **Projects**, select the **Hulen** project and copy the **PROJECT ID**.
-
-6. Run the project
+6. Start the studio, from the repo root, and open http://localhost:3333:
 
 ```bash
-npm run dev
+pnpm --filter hulen_cms dev
 ```
 
-7. Log in to your account to access the Sanity Studio.
+7. Log in with your Sanity account in the browser. That is the only login you need. (The terminal
+   commands that need one, for deploying and copying datasets, log in by themselves. Only the
+   project administrator runs those.)
+
+## Datasets: development and production
+
+A dataset is where Sanity keeps the content: every page, text and image. The Hulen project has
+exactly two, the most our Sanity plan allows. **Never create another one.**
+
+| Dataset       | What it is                                       | Who reads it                                                                 |
+| ------------- | ------------------------------------------------ | ---------------------------------------------------------------------------- |
+| `production`  | The real content.                                | hulen.no, and the deployed studio at hulen.sanity.studio, where editors work |
+| `development` | A shared test copy of production, to try things. | Studios and websites on your own computer, by default                        |
+
+**Which one am I on?** A studio running on your computer shows a strip at the top: amber for
+`development`, red for `production` ("you are editing live content on hulen.no"). Click it for a
+short explanation. The browser tab also names the dataset, for example
+`hulen_sanity_studio (development)`. The deployed studio has no strip: it always uses
+`production`.
+
+**Switching.** Your local studio and every `sanity` command use `development` unless
+`apps/cms/.env` says otherwise. To work on production, uncomment `SANITY_STUDIO_DATASET` there, set
+it to `production`, and restart `pnpm --filter hulen_cms dev`. Only do this when you mean to change
+hulen.no. Your local website has its own setting: `NEXT_PUBLIC_SANITY_DATASET` in `apps/web/.env`.
+
+### How changes move
+
+Schema and code move up, content moves down.
+
+- **Schema and code** (the files in this folder) reach editors through a merged pull request and a
+  deploy: see [Deploying changes](#deploying-changes).
+- **Content** is copied from `production` into `development`, never the other way. Content reaches
+  hulen.no only when an editor publishes it in the deployed studio, or through a reviewed
+  migration. There is no command that copies `development` into `production`, on purpose:
+  `development` holds half-finished test content from several branches, and copying it up would
+  publish that and undo what editors changed on hulen.no.
+
+### Working in development
+
+Current decision (2026-12): everyone shares the same `development`, because the plan allows only
+two datasets. On this plan a Sanity role covers both datasets (an Editor can change `production`
+too), so these rules are what keeps them apart:
+
+- **Branch work is code.** Anything you type into `development` can disappear at the next copy
+  from production. If your branch needs content (a new field filled in, a new document), the pull
+  request says how to create it, or a migration creates it. Whoever deploys creates it in
+  `production` afterwards.
+- **Copies are rare and announced.** The administrator copies production into `development` only
+  when someone asks or before a migration is tried out, and announces it in the team chat a few
+  days ahead.
+- **Nothing is lost for good.** Every copy first saves a snapshot of the old `development`. If you
+  lost something, ask the administrator to put it back from that snapshot.
+
+This may change. To check: whether the Sanity plan allows more datasets, or roles limited to one
+dataset (sanity.io/manage → the Hulen project).
+
+### Dataset commands (administrator only)
+
+Current decision (2026-12): only the project administrator runs these. Each one logs in with your
+Sanity account when it starts (your browser opens) and logs out when it ends. From the repo root:
+
+```bash
+pnpm --filter hulen_cms dataset:snapshot                       # save both datasets in apps/cms/snapshots/ (only reads)
+pnpm --filter hulen_cms dataset:copy-production-to-development # replace everything in development with production
+pnpm --filter hulen_cms dataset:restore-development snapshots/<file>.tar.gz  # undo a copy
+```
+
+- A copy or a restore saves snapshots first and asks before it changes anything. Announce it in the
+  team chat first.
+- Snapshots hold all content, drafts included. `snapshots/` is in `.gitignore`: never commit or
+  share them.
+- The code is in `scripts/dataset.ts`. It prints every Sanity command before it runs it.
+
+This may change when student maintainers take over copies and deploys. To check: who has the
+Administrator role in sanity.io/manage → the Hulen project → Members.
 
 ## Editor setup
 
@@ -165,37 +243,26 @@ With the [Vision plugin](https://www.sanity.io/docs/content-lake/the-vision-plug
 
 ### Deploying changes
 
-After making changes to schemas you have to deploy them using the _Sanity Command Line Interface_. You can test changes locally first by running:
+Changes to the schema and the studio code (the files in this folder) reach editors only when the
+studio is deployed. Until then, hulen.sanity.studio runs the old code.
+
+1. Try your change on your own computer first: `pnpm --filter hulen_cms dev` (on `development`).
+2. Open a pull request. After it is merged into `main`, the project administrator deploys from an
+   up-to-date `main`, from the repo root:
 
 ```bash
-npm run dev
+pnpm --filter hulen_cms studio:deploy
 ```
 
-**Then when you are satisfied and they work do, this to deploy them.**
+It logs in (your browser opens), deploys the studio and its schema on `production`, and logs out,
+also when the deploy fails. Deploy only with this command:
 
-1. Install sanity-cli globally:
+- A plain `sanity deploy` uses the dataset in your `.env`, `development` by default, so editors
+  would end up working in the test copy.
+- `pnpm --filter hulen_cms deploy` (without `studio:`) runs pnpm's own deploy command, not this
+  script.
 
-```bash
-npm install --global sanity@latest
-```
-
-2. Login into you sanity account:
-
-```bash
-sanity login
-```
-
-3. Deploy changes with (in project repo):
-
-```bash
-sanity deploy
-```
-
-or
-
-```bash
-npm run deploy
-```
+The code is in `scripts/deploy.ts`.
 
 ### Schemas
 

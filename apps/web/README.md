@@ -24,7 +24,7 @@ This is an improved version of the frontend for [hulen.no](https://www.hulen.no)
      ```
    - Edit the `.env` file and replace the placeholders with the appropriate credentials.
      1. NEXT_PUBLIC_SANITY_PROJECT_ID: Log in to [Sanity.io](https://www.sanity.io), navigate to the **Projects**, select the **Hulen** project and copy the **PROJECT ID**.
-     2. NEXT_PUBLIC_SANITY_DATASET: In the **Project Dashboard**, go to **Datasets** and use the title of the chosen dataset.
+     2. NEXT_PUBLIC_SANITY_DATASET: use `development` for local work: the shared test copy of the content. hulen.no reads `production`. See "Datasets: development and production" in [apps/cms/README.md](../cms/README.md#datasets-development-and-production).
 5. Run the project
    ```bash
    pnpm --filter web dev

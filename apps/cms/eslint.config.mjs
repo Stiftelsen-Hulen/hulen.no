@@ -26,9 +26,9 @@ export default defineConfig(
   //    (dist/ and .sanity/), so we do not list those folders here.
   studio,
 
-  // 2. Stricter TypeScript rules, for our .ts files.
+  // 2. Stricter TypeScript rules, for our .ts and .tsx files (.tsx: React components).
   {
-    files: ['**/*.ts'],
+    files: ['**/*.{ts,tsx}'],
 
     // strictTypeChecked: rules that catch bugs, using what TypeScript knows about each value.
     // stylisticTypeChecked: rules that keep the code written one consistent way.

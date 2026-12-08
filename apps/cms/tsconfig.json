@@ -28,7 +28,16 @@
     "noUncheckedIndexedAccess": true,
 
     // A function that returns a value must return one on every path, not fall off the end.
-    "noImplicitReturns": true
+    "noImplicitReturns": true,
+
+    // Node runs scripts/dataset.ts directly by deleting the types, without compiling. That fails at
+    // runtime on the few TypeScript features that are more than types (enum, namespace, and
+    // constructor parameters marked public/private/readonly). This reports them while you type.
+    "erasableSyntaxOnly": true,
+
+    // .tsx files hold React components (HTML-like JSX inside TypeScript). "react-jsx" is React's
+    // current way to compile them, the same one Sanity's own build uses.
+    "jsx": "react-jsx"
   },
-  "include": ["**/*.ts"]
+  "include": ["**/*.ts", "**/*.tsx"]
 }
