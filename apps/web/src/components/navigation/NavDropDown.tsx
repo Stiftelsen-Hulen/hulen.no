@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation'
 import type { MouseEvent, MouseEventHandler } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { DrawerLinkItem } from './DrawerLinkItem'
+import { localized } from '@/util/helpers'
 
 /**
  * Navigation Dropdown component used in navigation and on mobile devices in MenuDrawer
@@ -29,7 +30,8 @@ export const NavDropDown = ({
   const [isOpen, setIsOpen] = useState(false)
   const [dropdownHeight, setDropdownHeight] = useState('0px')
 
-  const isCurrentParentPath = currentPath.startsWith(navElement.subUrl)
+  const isCurrentParentPath = navElement.subUrl ? currentPath.startsWith(navElement.subUrl) : false
+  const subNavElements = navElement.subNavElements ?? []
 
   function toggleOpen() {
     setIsOpen((prev) => !prev)
@@ -41,8 +43,8 @@ export const NavDropDown = ({
   }
 
   //ids for HTML elements used in aria-tags
-  const buttonId = navElement.title[language].replace(' ', '').toLowerCase() + '-btn'
-  const menuId = navElement.title[language].replace(' ', '').toLowerCase() + '-menu'
+  const buttonId = localized(navElement.title, language).replace(' ', '').toLowerCase() + '-btn'
+  const menuId = localized(navElement.title, language).replace(' ', '').toLowerCase() + '-menu'
 
   //Close dropdown if escape key is pressed and the dropdown is in focus
   useEffect(() => {
@@ -77,7 +79,7 @@ export const NavDropDown = ({
     window.addEventListener('resize', updateHeight)
 
     return () => window.removeEventListener('resize', updateHeight)
-  }, [isOpen, isMobile, language, navElement.subNavElements.length])
+  }, [isOpen, isMobile, language, subNavElements.length])
 
   return (
     <ClickAwayListener onClickAway={() => setIsOpen(false)}>
@@ -99,7 +101,7 @@ export const NavDropDown = ({
             color: isCurrentParentPath && isMobile ? theme.palette.background.default : undefined,
           }}
         >
-          {navElement.title[language]}
+          {localized(navElement.title, language)}
           <ArrowDropDown />
         </Button>
         <List
@@ -119,7 +121,7 @@ export const NavDropDown = ({
           }}
           disablePadding
         >
-          {navElement.subNavElements.map((subElement, i) => (
+          {subNavElements.map((subElement, i) => (
             <ListItem disableGutters key={i}>
               <DrawerLinkItem navElement={subElement} onClick={onDrawerLinkClick} />
             </ListItem>

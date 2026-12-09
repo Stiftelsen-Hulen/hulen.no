@@ -1,9 +1,3 @@
-import type { LanguageOptions } from '@/types/language'
-import type { PortableTextBlock } from '@portabletext/types'
-import type { SanityImage } from '..'
+import type { JoinUsSanityContent } from './joinUsPageContent'
 
-export interface BenefitsSectionContent {
-  content: Record<LanguageOptions, PortableTextBlock>
-  header: Record<LanguageOptions, string>
-  descImage: SanityImage
-}
+export type BenefitsSectionContent = NonNullable<JoinUsSanityContent['benefitsSection']>

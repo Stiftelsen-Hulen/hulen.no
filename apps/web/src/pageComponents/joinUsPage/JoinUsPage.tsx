@@ -4,7 +4,7 @@ import type { JoinUsSanityContent } from '@/types/sanity/joinUsPage'
 import { useLanguage } from '@/util/LanguageContext/LanguageContext'
 import { Box, Button, Typography } from '@mui/material'
 import { PortableText } from '@portabletext/react'
-import { scrollToSection } from '@/util/helpers'
+import { localized, scrollToSection } from '@/util/helpers'
 import {
   PositionSection,
   BenefitsSection,
@@ -24,10 +24,10 @@ export const JoinUsPageContent = ({ content }: { content: JoinUsSanityContent })
 
   return (
     <>
-      <JoinUsSection content={content.joinSection} />
+      {content.joinSection && <JoinUsSection content={content.joinSection} />}
       <Box>
         <Typography variant='h1' fontWeight={700} width={'100%'} textAlign={'center'}>
-          {content.pageTitle[language]}
+          {localized(content.pageTitle, language)}
         </Typography>
         <Box
           sx={{
@@ -38,13 +38,13 @@ export const JoinUsPageContent = ({ content }: { content: JoinUsSanityContent })
             flexDirection: { xs: 'column', sm: 'row' },
           }}
         >
-          {content.navigationButtons.map((buttonProps) => (
+          {(content.navigationButtons ?? []).map((buttonProps) => (
             <Button
               key={buttonProps.section}
               variant='linkButton'
-              onClick={() => scrollToSection(buttonProps.section)}
+              onClick={() => scrollToSection(buttonProps.section ?? '')}
             >
-              {buttonProps.label[language]}
+              {localized(buttonProps.label, language)}
             </Button>
           ))}
         </Box>
@@ -55,13 +55,17 @@ export const JoinUsPageContent = ({ content }: { content: JoinUsSanityContent })
             textAlign: { xs: 'left', md: 'center' },
           }}
         >
-          <PortableText value={content.ingress[language]} />
+          <PortableText value={content.ingress?.[language] ?? []} />
         </Box>
       </Box>
-      <JoinEmailForm content={content.joinEmailForm} positions={content.positions} />
-      <PositionSection content={content.positionPreface} positions={content.positions} />
-      <BenefitsSection content={content.benefitsSection} />
-      <JoinUsSection content={content.joinSection} />
+      {content.joinEmailForm && (
+        <JoinEmailForm content={content.joinEmailForm} positions={content.positions ?? []} />
+      )}
+      {content.positionPreface && (
+        <PositionSection content={content.positionPreface} positions={content.positions ?? []} />
+      )}
+      {content.benefitsSection && <BenefitsSection content={content.benefitsSection} />}
+      {content.joinSection && <JoinUsSection content={content.joinSection} />}
     </>
   )
 }

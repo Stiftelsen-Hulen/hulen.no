@@ -181,6 +181,7 @@ pnpm --filter hulen_cms format           # format every file with Prettier
 pnpm --filter hulen_cms format:check     # check formatting without changing files
 pnpm --filter hulen_cms typecheck        # type errors
 pnpm --filter hulen_cms schema:validate  # schema mistakes TypeScript cannot see, such as a misspelled type name
+pnpm --filter hulen_cms typegen          # regenerate the web app's Sanity types (see "Generated types")
 ```
 
 ## Tooling decisions
@@ -266,7 +267,37 @@ The code is in `scripts/deploy.ts`.
 
 ### Schemas
 
-In the `schemas/` directory, the content types for the pages are located. Each schema requires `name`, `type`, and `fields`. These schemas define the structure of your content, which will be displayed in the content editor in Sanity Studio. Check out the [Sanity documentation](https://www.sanity.io/docs/document-type), to learn more.
+A schema describes one kind of content: its fields, and what the editor in the studio shows for
+them. They live in `schemas/`, sorted by kind, and each file is named after the type it defines
+(its `name`):
+
+- `schemas/documents/`: things editors see as lists in the studio and create, edit and publish on
+  their own (pages, footer, navbar, ...).
+- `schemas/objects/`: pieces that only exist inside a document (a position, a form, a translated
+  text).
+- `schemas/index.ts`: the list of every type. A type missing from it does not exist for the studio.
+
+Each type is written with `defineType`, each field with `defineField`, and each list item with
+`defineArrayMember`, all from `sanity`. They change nothing when the studio runs, but they let
+TypeScript check the schema: a misspelled option such as `desciption` is an error in your editor
+and in `typecheck`, instead of being silently ignored. Use them in every new schema. See
+[Sanity: schema types](https://www.sanity.io/docs/studio/schema-types) to learn more.
+
+### Generated types
+
+The web app reads its content from Sanity. To know what that content looks like, it uses
+TypeScript types that are made from the schemas, never written by hand:
+`apps/web/src/util/sanity/sanity.types.ts`. Sanity TypeGen writes that file in two steps: it writes
+all schemas into one data file, `apps/cms/schema.json` (not committed), and turns that into types.
+
+- While `pnpm --filter hulen_cms dev` runs, every schema change regenerates both files within a few
+  seconds.
+- Without it, run `pnpm --filter hulen_cms typegen` after changing a schema.
+- `build` and `studio:deploy` do not regenerate the types.
+
+`sanity.types.ts` is committed: commit it together with the schema change that changed it. Never
+edit it by hand; the next run overwrites it. Every field in it is optional (`?`), even fields the
+studio requires, because older documents may still lack them. The settings are in `sanity.cli.ts`.
 
 ### Odd behaviour
 

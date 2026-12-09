@@ -3,6 +3,7 @@ import type { BenefitsSectionContent } from '@/types/sanity/joinUsPage'
 import { useLanguage } from '@/util/LanguageContext/LanguageContext'
 import { Box, Stack, Typography } from '@mui/material'
 import { PortableText } from '@portabletext/react'
+import { localized } from '@/util/helpers'
 /**
  * The layout for the benefit section on the Join us Page
  * @param param0
@@ -39,7 +40,7 @@ export const BenefitsSection = ({ content }: { content: BenefitsSectionContent }
           }}
         />
         <Typography variant='h4' fontWeight={700} textAlign={'center'}>
-          {content.header[language]}
+          {localized(content.header, language)}
         </Typography>
       </Stack>
       <Stack
@@ -49,7 +50,7 @@ export const BenefitsSection = ({ content }: { content: BenefitsSectionContent }
           li: { textAlign: 'initial' },
         }}
       >
-        <PortableText value={content.content[language]} />
+        <PortableText value={content.content?.[language] ?? []} />
       </Stack>
     </Box>
   )

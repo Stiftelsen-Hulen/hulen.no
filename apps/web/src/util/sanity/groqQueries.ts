@@ -1,5 +1,4 @@
-import { supportedLanguages } from '@/configs'
-const languageOptions = supportedLanguages.join(',')
+import { defineQuery } from 'groq'
 
 /**
  * What's this?
@@ -11,143 +10,146 @@ const languageOptions = supportedLanguages.join(',')
  * The query language returns only what you ask for. You can ask for all, or specific parts of the objects (with curly brace accessing syntax).
  * Check this out for detailed explanation about queries: https://www.sanity.io/docs/how-queries-work
  * Cheat sheet: https://www.sanity.io/docs/query-cheat-sheet
+ *
+ * How the queries in this file are written, so Sanity TypeGen can give each one a TypeScript type:
+ * - Every query is wrapped in defineQuery(). TypeGen finds it and generates a type named after the
+ *   constant: NOT_FOUND_PAGE_QUERY gets NOT_FOUND_PAGE_QUERY_RESULT in sanity.types.ts. The
+ *   fetchers in apiFunctions.ts then get that type by themselves.
+ * - After changing a query, run `pnpm --filter hulen_cms typegen` to update sanity.types.ts.
+ * - Values that change are passed as parameters ($title, $identifier), never pasted into the text.
+ * - The languages come from LOCALE_TEXT and RICH_TEXT below. TypeGen reads the query text without
+ *   running any code, so the queries cannot use the supportedLanguages list (a .join() there would
+ *   leave the query without a type). Adding a language means adding it to those two constants.
+ * - Shared pieces of query text (LOCALE_TEXT, IMAGE_ASSET, RICH_TEXT) end in `as const`: that keeps
+ *   their exact text in the TypeScript type, which the generated types need.
  *  */
 
-export const getNavigationElementsGroq = `*[_type == "navBarProps"][0] {navElements[]{subUrl, title{${languageOptions}}, subNavElements[]{subUrl, title{${languageOptions}}}}, navbarLogo{ asset->{
-  url,metadata
-},
-altText{
-  ${supportedLanguages.join(',')}
-} }}`
+// Translated text (a localeString): the text in every language. Used right after the field name:
+// header${LOCALE_TEXT}.
+const LOCALE_TEXT = '{en, no}' as const
 
-export const getNoPageFoundGroq = `*[_type == "notFoundPage"][0] {infotext{${languageOptions}},backbuttonlabel{${languageOptions}},
-notFoundImage{
-asset -> {url, metadata},
-altText{${languageOptions}}
-}}`
+// What every query fetches for an image: its address, its size, and two small blurry previews
+// shown while it loads (blurHash and lqip). Used inside an image field: image{${IMAGE_ASSET}}.
+const IMAGE_ASSET = 'asset->{url, metadata{blurHash, lqip, dimensions}}' as const
 
-export const getFooterElementsGroq = `*[_type == "footerElements"] | order(sortOrder) {sortOrder, footerElement{${supportedLanguages
-  .map((language) => `${language}[]{..., Image{asset ->  {url, metadata}}}`)
-  .join(',')}}}`
+// Rich text (a localeBlock), in each language: the text blocks as they are, and for images inserted
+// into the text (type localeImage) also the image data. Used right after the field name:
+// description${RICH_TEXT}.
+const RICH_TEXT = `{
+  en[]{..., _type == "localeImage" => {Image{${IMAGE_ASSET}}}},
+  no[]{..., _type == "localeImage" => {Image{${IMAGE_ASSET}}}}
+}` as const
 
-export const getHomePageGroq = `*[_type == "pageProps" && title =="home"][0] { ..., locale{${supportedLanguages
-  .map((language) => `${language}[]{..., Image{asset ->  {url, metadata}}}`)
-  .join(',')} }}`
+export const NAVIGATION_ELEMENTS_QUERY = defineQuery(`*[_type == "navBarProps"][0]{
+  navElements[]{subUrl, title${LOCALE_TEXT}, subNavElements[]{subUrl, title${LOCALE_TEXT}}},
+  navbarLogo{${IMAGE_ASSET}, altText${LOCALE_TEXT}}
+}`)
 
-export const getAboutUsPageGroq = `*[_type == "pageProps" && title =="aboutUs"][0] { ..., locale{${supportedLanguages
-  .map((language) => `${language}[]{..., Image{asset ->  {url, metadata}}}`)
-  .join(',')} }}`
+export const NOT_FOUND_PAGE_QUERY = defineQuery(`*[_type == "notFoundPage"][0]{
+  infotext${LOCALE_TEXT},
+  backbuttonlabel${LOCALE_TEXT},
+  notFoundImage{${IMAGE_ASSET}, altText${LOCALE_TEXT}}
+}`)
 
-export const getContactPageGroq = `*[_type == "contactPage"][0] {contactList[]{name, title, phone, email, title{${languageOptions}}}, booking{title{${languageOptions}}, email}, headerInfoBlock{${languageOptions}}}`
+export const FOOTER_ELEMENTS_QUERY = defineQuery(`*[_type == "footerElements"] | order(sortOrder){
+  sortOrder,
+  footerElement${RICH_TEXT}
+}`)
 
-export const getJoinUsPageGroq = `*[_type == "joinUsPage"][0] {
+export const CONTACT_PAGE_QUERY = defineQuery(`*[_type == "contactPage"][0]{
+  contactList[]{name, phone, email, title${LOCALE_TEXT}},
+  booking{title${LOCALE_TEXT}, email},
+  headerInfoBlock${RICH_TEXT}
+}`)
+
+export const JOIN_US_PAGE_QUERY = defineQuery(`*[_type == "joinUsPage"][0]{
   benefitsSection{
-    content{${languageOptions}}, 
-    header{${languageOptions}}, 
-    descImage{
-      asset -> {url, metadata}
-    }, 
+    content${RICH_TEXT},
+    header${LOCALE_TEXT},
+    descImage{${IMAGE_ASSET}},
   },
-  ingress{ ${languageOptions} },
+  ingress${RICH_TEXT},
   joinSection{
-    content{${languageOptions}},
+    content${RICH_TEXT},
     email,
-    emailPreface{${languageOptions}},
-    header{${languageOptions}},
-    icon{
-      asset -> {url, metadata}
-    }, 
+    emailPreface${LOCALE_TEXT},
+    header${LOCALE_TEXT},
+    icon{${IMAGE_ASSET}},
   },
   positionPreface{
-    header{${languageOptions}},
-    content{${languageOptions}},
-    descImage{
-      asset -> {url, metadata}
-    }, 
+    header${LOCALE_TEXT},
+    content${RICH_TEXT},
+    descImage{${IMAGE_ASSET}},
   },
-  navigationButtons[]{label{${languageOptions}},section },
-  pageTitle{${languageOptions}},
+  navigationButtons[]{label${LOCALE_TEXT}, section},
+  pageTitle${LOCALE_TEXT},
   positions[]{
-    title{${languageOptions}},
+    title${LOCALE_TEXT},
     category,
-    onelinerDescription{${languageOptions}},
-    description{${languageOptions}},
-    descImage{
-      asset -> {url, metadata},
-      altText{${languageOptions}}
+    onelinerDescription${LOCALE_TEXT},
+    description${RICH_TEXT},
+    descImage{${IMAGE_ASSET}, altText${LOCALE_TEXT}}
+  },
+  joinEmailForm{
+    relevantInfoFormLabel${LOCALE_TEXT},
+    nameFormLabel${LOCALE_TEXT},
+    ageFormLabel${LOCALE_TEXT},
+    phoneFormLabel${LOCALE_TEXT},
+    emailFormLabel${LOCALE_TEXT},
+    emailFormTitle${LOCALE_TEXT},
+    jobFormLabel${LOCALE_TEXT},
+  }
+}`)
+
+// Read by the join form's email route (api/contact-email). Its "emailForm" part reads the old
+// document type joinEmailFormApiResponse, which has no schema in the studio any more (bug B1), so
+// TypeGen would type its texts as always empty. TypeGen skips this query (the comment right above
+// it), and apiFunctions.ts uses the hand-written JoinFormEmailApi type. Fixed in CMS cleanup step 4.
+// @sanity-typegen-ignore
+export const JOIN_EMAIL_FORM_API_QUERY = defineQuery(`{
+  "positionsWrapper": *[_type == "joinUsPage"][0]{
+    positions[]{title${LOCALE_TEXT}}
+  },
+  "emailForm": *[_type == "joinEmailFormApiResponse"][0]{
+    emailResponseStatus{
+      success${LOCALE_TEXT},
+      error${LOCALE_TEXT}
     }
-  },
-  joinEmailForm {
-    relevantInfoFormLabel{${languageOptions}},
-    nameFormLabel{${languageOptions}},
-    ageFormLabel{${languageOptions}},
-    phoneFormLabel,
-    emailFormLabel{${languageOptions}},
-    emailFormTitle{${languageOptions}},
-    jobFormLabel{${languageOptions}},
   }
-}`
+}`)
 
-export const getPositionsGroq = `*[_type == "joinUsPage"][0] {
- positions[]{ 
-    title{${languageOptions}},
-    category,
-    description{${languageOptions}},
-    descImage{
-      asset -> {url, metadata},
-      altText{${languageOptions}}
-}}}`
-
-export const joinEmailFormApi = `{ "positionsWrapper": *[_type == "joinUsPage"][0] {
-   positions[]{ 
-      title{${languageOptions}}}
-      },
-  "emailForm": *[_type == "joinEmailFormApiResponse"][0] {
-    emailResponseStatus {
-      success{${languageOptions}},
-      error{${languageOptions}}
-      }
-  }}`
-
-export const getTechInfoPageGroq = `*[_type == "techInfo"][0]{
-  categories[]{
-    entries[],
-    category,
-  },
+export const TECH_INFO_PAGE_QUERY = defineQuery(`*[_type == "techInfo"][0]{
+  categories[]{entries[], category},
   email,
-  emailDescription{${languageOptions}},
-  header{${languageOptions}},
-}`
+  emailDescription${LOCALE_TEXT},
+  header${LOCALE_TEXT},
+}`)
 
-export function getTranslationObjectGroq(identifier: string) {
-  return `*[_type == "translationObject" && identifier == "${identifier}"][0]{identifier,content{${languageOptions}}}`
-}
+// $identifier: which translation to fetch, passed by getTranslationObject(identifier).
+export const TRANSLATION_OBJECT_QUERY = defineQuery(
+  `*[_type == "translationObject" && identifier == $identifier][0]{identifier, content${LOCALE_TEXT}}`,
+)
 
-export const getGuardianInfoPageGroq = `*[_type == "guardianInfo"][0]{
-  header{${languageOptions}},
-  intro{${languageOptions}},
-  subHeading{${languageOptions}},
-  description{${languageOptions}},
-  guardianImage{
-    asset -> {url, metadata},
-    altText{${languageOptions}}
-  }
-}`
+export const GUARDIAN_INFO_PAGE_QUERY = defineQuery(`*[_type == "guardianInfo"][0]{
+  header${LOCALE_TEXT},
+  intro${RICH_TEXT},
+  subHeading${LOCALE_TEXT},
+  description${RICH_TEXT},
+  guardianImage{${IMAGE_ASSET}, altText${LOCALE_TEXT}}
+}`)
 
-export function getPagePropsGroq(title: string) {
-  return `*[_type == "pageProps" && title == "${title}"][0] { ..., locale{${supportedLanguages
-    .map((language) => `${language}[]{..., Image{asset -> {url, metadata}}}`)
-    .join(',')} }}`
-}
+// $title: which page to fetch ("home" or "aboutUs"), passed by the fetchers.
+export const PAGE_PROPS_QUERY = defineQuery(
+  `*[_type == "pageProps" && title == $title][0]{..., locale${RICH_TEXT}}`,
+)
 
-export const getAvailabilityPageGroq = `*[_type == "availabilityPage"]{
+// One document per language. Its rich text is a plain list (not a localeBlock), with images of
+// type "image" in it.
+export const AVAILABILITY_PAGE_QUERY = defineQuery(`*[_type == "availabilityPage"]{
   language,
   title,
   content[]{
     ...,
-    _type == "image" => {
-      ...,
-      asset -> {url, metadata}
-    }
+    _type == "image" => {..., ${IMAGE_ASSET}}
   }
-}`
+}`)

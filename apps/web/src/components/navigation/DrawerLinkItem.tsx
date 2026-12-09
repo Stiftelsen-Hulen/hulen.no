@@ -1,9 +1,10 @@
-import type { SanityNavElement } from '@/types/sanity'
+import type { SanityNavSubElement } from '@/types/sanity'
 import { useLanguage } from '@/util/LanguageContext/LanguageContext'
 import { usePathname } from 'next/navigation'
 import type { MouseEventHandler } from 'react'
 import { LinkWrapper } from './LinkWrapper'
 import { useTheme } from '@mui/material/styles'
+import { localized } from '@/util/helpers'
 
 /**
  * Link item used in NavDropDown and in the mobile MenuDrawer
@@ -12,7 +13,7 @@ export const DrawerLinkItem = ({
   navElement,
   onClick,
 }: {
-  navElement: SanityNavElement
+  navElement: SanityNavSubElement
   onClick: MouseEventHandler<HTMLAnchorElement>
 }) => {
   const currentPath = usePathname()
@@ -23,7 +24,7 @@ export const DrawerLinkItem = ({
 
   return (
     <LinkWrapper
-      href={navElement.subUrl}
+      href={navElement.subUrl ?? ''}
       variant='menuLink'
       passHref
       sx={{
@@ -37,7 +38,7 @@ export const DrawerLinkItem = ({
       role='link'
       aria-current={isCurrentPath ? 'page' : undefined}
     >
-      {navElement.title[language]}
+      {localized(navElement.title, language)}
     </LinkWrapper>
   )
 }

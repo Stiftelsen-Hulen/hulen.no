@@ -1,23 +1,5 @@
-import type { LanguageOptions } from '@/types/language'
-import type { PortableTextBlock } from '@portabletext/types'
-import type {
-  BenefitsSectionContent,
-  JoinSanitySection,
-  JoinUsNavigationButton,
-  PositionDescriptionSection,
-} from '.'
-import type { SanityImage } from '..'
-import type { Position } from './position'
-import type { JoinEmailFormContent } from './joinEmailForm'
+// The join page (JOIN_US_PAGE_QUERY). The other files in this folder pick its parts. See index.ts
+// in the folder above.
+import type { JOIN_US_PAGE_QUERY_RESULT } from '@/util/sanity/sanity.types'
 
-export interface JoinUsSanityContent {
-  benefitsSection: BenefitsSectionContent
-  pageTitle: Record<LanguageOptions, string>
-  ingress: Record<LanguageOptions, PortableTextBlock>
-  joinSection: JoinSanitySection
-  positions: Position[]
-  descImage: SanityImage
-  positionPreface: PositionDescriptionSection
-  navigationButtons: JoinUsNavigationButton[]
-  joinEmailForm: JoinEmailFormContent
-}
+export type JoinUsSanityContent = NonNullable<JOIN_US_PAGE_QUERY_RESULT>

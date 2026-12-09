@@ -2,6 +2,7 @@ import { hulen_black, hulen_yellow, hulen_yellow_text } from '@/styles'
 import type { JoinEmailFormContent } from '@/types/sanity/joinUsPage/joinEmailForm'
 import type { Position } from '@/types/sanity/joinUsPage/position'
 import { assert } from '@/util/helpers/assertAndValidate'
+import { localized } from '@/util/helpers'
 import { useLanguage } from '@/util/LanguageContext'
 import type { SelectChangeEvent } from '@mui/material'
 import {
@@ -86,7 +87,8 @@ export const JoinEmailForm = ({
 
   const MaxInputFieldSize = 500
 
-  const IsAPosition = (pos: string) => positions.map((p) => p.title[language]).indexOf(pos) > -1
+  const IsAPosition = (pos: string) =>
+    positions.map((p) => localized(p.title, language)).indexOf(pos) > -1
 
   const [isValidPhoneNumber, setPhoneNumberValidity] = useState(false)
   const [formData, setFormData] = useState({
@@ -94,12 +96,12 @@ export const JoinEmailForm = ({
     userEmail: '',
     userAge: '20',
     phoneNumber: '',
-    job: positions[0].title[language],
+    job: localized(positions.at(0)?.title, language),
     userMessage: '',
     language: language,
   })
   if (!IsAPosition(formData.job)) {
-    formData.job = positions[0].title[language]
+    formData.job = localized(positions.at(0)?.title, language)
   }
   // Updates the key:value pairs in the form on change.
   const handleChange = (
@@ -201,14 +203,14 @@ export const JoinEmailForm = ({
         }}
       >
         <p style={{ textDecorationLine: 'underline', fontSize: '1.5em' }}>
-          {content.emailFormTitle[language]}
+          {localized(content.emailFormTitle, language)}
         </p>
         <FormControl fullWidth>
           <TextField
             required
             name='userEmail'
             onChange={handleChange}
-            label={content.emailFormLabel[language]}
+            label={localized(content.emailFormLabel, language)}
             margin='normal'
           ></TextField>
         </FormControl>
@@ -216,7 +218,7 @@ export const JoinEmailForm = ({
           <TextField
             required
             name='userName'
-            label={content.nameFormLabel[language]}
+            label={localized(content.nameFormLabel, language)}
             onChange={handleChange}
             margin='normal'
           ></TextField>
@@ -225,7 +227,7 @@ export const JoinEmailForm = ({
           <TextField
             required
             name='userAge'
-            label={content.ageFormLabel[language]}
+            label={localized(content.ageFormLabel, language)}
             type='number'
             margin='normal'
             onChange={handleChange}
@@ -248,7 +250,7 @@ export const JoinEmailForm = ({
               zIndex: '2',
             }}
           >
-            {content.phoneFormLabel[language]}
+            {localized(content.phoneFormLabel, language)}
           </InputLabel>
           <IntlTelInput
             onChangeNumber={(phoneNumber) => setFormData((prev) => ({ ...prev, phoneNumber }))}
@@ -282,7 +284,7 @@ export const JoinEmailForm = ({
               zIndex: '1',
             }}
           >
-            {content.jobFormLabel[language]}
+            {localized(content.jobFormLabel, language)}
           </InputLabel>
           <NativeSelect
             required
@@ -306,11 +308,11 @@ export const JoinEmailForm = ({
           >
             {positions.map((position) => (
               <option
-                key={position.title[language]}
-                value={position.title[language]}
+                key={localized(position.title, language)}
+                value={localized(position.title, language)}
                 style={{ backgroundColor: '#282828', color: hulen_yellow_text }}
               >
-                {position.title[language]}
+                {localized(position.title, language)}
               </option>
             ))}
           </NativeSelect>
@@ -321,7 +323,7 @@ export const JoinEmailForm = ({
             name='userMessage'
             margin='normal'
             multiline
-            label={content.relevantInfoFormLabel[language]}
+            label={localized(content.relevantInfoFormLabel, language)}
             onChange={handleChange}
           ></TextField>
         </FormControl>

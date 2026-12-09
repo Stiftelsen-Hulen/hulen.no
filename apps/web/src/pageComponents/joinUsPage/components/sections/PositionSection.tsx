@@ -13,7 +13,7 @@ import { PortableText } from '@portabletext/react'
 import { SanityImageComponent } from '@/components/sanity'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { hulen_black, hulen_yellow } from '@/styles'
-import React from 'react'
+import { localized } from '@/util/helpers'
 
 const Dayshift = 'outside_regular'
 const Nightshift = 'night_shift'
@@ -21,21 +21,42 @@ const Nightshift = 'night_shift'
 const MaxWidth = 800
 const MaxHeight = 550
 
+// The size of the position's image. Missing when the position has no image (yet): then the image
+// is not shown, and the limits below are used as they are.
+function getImageDimensions(position: Position) {
+  const dimensions = position.descImage?.asset?.metadata?.dimensions
+  if (!dimensions?.width || !dimensions.height || !dimensions.aspectRatio) {
+    return undefined
+  }
+
+  return { width: dimensions.width, height: dimensions.height, aspectRatio: dimensions.aspectRatio }
+}
+
 function GetMaxWidth(position: Position) {
+  const dimensions = getImageDimensions(position)
+  if (!dimensions) {
+    return MaxWidth
+  }
+
   return Math.min(
     // max width, picture width, or width calculated from maxheight and aspect ratio
     MaxWidth,
-    position.descImage.asset.metadata.dimensions.width,
-    MaxHeight * position.descImage.asset.metadata.dimensions.aspectRatio,
+    dimensions.width,
+    MaxHeight * dimensions.aspectRatio,
   )
 }
 
 function GetMaxHeight(position: Position) {
+  const dimensions = getImageDimensions(position)
+  if (!dimensions) {
+    return MaxHeight
+  }
+
   return Math.min(
     // max height, picture height, or height calculated from maxwidth and aspect ratio
     MaxHeight,
-    position.descImage.asset.metadata.dimensions.height,
-    MaxWidth / position.descImage.asset.metadata.dimensions.aspectRatio,
+    dimensions.height,
+    MaxWidth / dimensions.aspectRatio,
   )
 }
 
@@ -57,7 +78,7 @@ const PositionEntry = ({ position }: { position: Position }) => {
         id='panel2-header'
         sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
       >
-        {position.title[language]}
+        {localized(position.title, language)}
         <Typography
           variant='body1'
           sx={{
@@ -68,7 +89,7 @@ const PositionEntry = ({ position }: { position: Position }) => {
           }}
         >
           {position.onelinerDescription && window.innerWidth >= 900
-            ? `        ${position.onelinerDescription[language]}`
+            ? `        ${localized(position.onelinerDescription, language)}`
             : ''}
         </Typography>
       </AccordionSummary>
@@ -83,7 +104,7 @@ const PositionEntry = ({ position }: { position: Position }) => {
         }}
       >
         <AccordionDetails>
-          <PortableText value={position.description[language]} />
+          <PortableText value={position.description?.[language] ?? []} />
         </AccordionDetails>
         {image && (
           <SanityImageComponent
@@ -137,8 +158,8 @@ export const PositionSection = ({
             maxWidth: '300px',
           }}
         />
-        <Typography variant='h3'>{content.header[language]}</Typography>
-        <PortableText value={content.content[language]} />
+        <Typography variant='h3'>{localized(content.header, language)}</Typography>
+        <PortableText value={content.content?.[language] ?? []} />
       </Stack>
 
       <Typography variant='h4'>
@@ -158,7 +179,7 @@ export const PositionSection = ({
           .filter((pos) => pos.category === Dayshift)
           .map((pos, index) => (
             <PositionEntry
-              key={`${pos.category}-${pos.title.no ?? 'unknown'}-${index}`}
+              key={`${pos.category}-${pos.title?.no ?? 'unknown'}-${index}`}
               position={pos}
             />
           ))}
@@ -180,7 +201,7 @@ export const PositionSection = ({
           .filter((pos) => pos.category === Nightshift)
           .map((pos, index) => (
             <PositionEntry
-              key={`${pos.category}-${pos.title.no ?? 'unknown'}-${index}`}
+              key={`${pos.category}-${pos.title?.no ?? 'unknown'}-${index}`}
               position={pos}
             />
           ))}

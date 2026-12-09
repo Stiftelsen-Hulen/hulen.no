@@ -1,11 +1,4 @@
-import type { LanguageOptions } from '@/types/language'
-import type { LocalePortableTextBlock } from '../genericPage'
-import type { SanityImageWithLocaleAlt } from '../sanityImage'
+// The guardian page (GUARDIAN_INFO_PAGE_QUERY). See index.ts in this folder.
+import type { GUARDIAN_INFO_PAGE_QUERY_RESULT } from '@/util/sanity/sanity.types'
 
-export interface GuardianInfoPageContent {
-  header: Record<LanguageOptions, string>
-  intro: LocalePortableTextBlock
-  subHeading: Record<LanguageOptions, string>
-  description: LocalePortableTextBlock
-  guardianImage: SanityImageWithLocaleAlt
-}
+export type GuardianInfoPageContent = NonNullable<GUARDIAN_INFO_PAGE_QUERY_RESULT>

@@ -1,6 +1,3 @@
-import type { LanguageOptions } from '@/types/language'
+import type { JoinUsSanityContent } from './joinUsPageContent'
 
-export interface JoinUsNavigationButton {
-  label: Record<LanguageOptions, string>
-  section: string
-}
+export type JoinUsNavigationButton = NonNullable<JoinUsSanityContent['navigationButtons']>[number]

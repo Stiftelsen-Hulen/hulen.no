@@ -5,6 +5,7 @@ import type { JoinSanitySection } from '@/types/sanity/joinUsPage'
 import { useLanguage } from '@/util/LanguageContext/LanguageContext'
 import { Box, Link, Paper, Stack, Typography } from '@mui/material'
 import { PortableText } from '@portabletext/react'
+import { localized } from '@/util/helpers'
 
 /**
  * Section on the Join Us page
@@ -56,11 +57,13 @@ export const JoinUsSection = ({ content }: { content: JoinSanitySection }) => {
           }}
         />
         <Typography variant='h2' sx={{ color: hulen_black, fontWeight: 700 }}>
-          {content.header[language]}
+          {localized(content.header, language)}
         </Typography>
-        <PortableText value={content.content[language]} />
+        <PortableText value={content.content?.[language] ?? []} />
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' } }}>
-          <Typography sx={{ color: hulen_black }}>{content.emailPreface[language]}</Typography>
+          <Typography sx={{ color: hulen_black }}>
+            {localized(content.emailPreface, language)}
+          </Typography>
           <Link
             href={`mailto:${content.email}`}
             sx={{ color: '#5b5b5b', textDecorationColor: '#5b5b5b', fontStyle: 'italic' }}

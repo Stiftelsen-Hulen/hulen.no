@@ -1,9 +1,4 @@
-import type { LanguageOptions } from '@/types/language'
-import type { PortableTextBlock } from '@portabletext/types'
+// One footer column (FOOTER_ELEMENTS_QUERY returns a list of them). See index.ts in this folder.
+import type { FOOTER_ELEMENTS_QUERY_RESULT } from '@/util/sanity/sanity.types'
 
-export interface SanityFooterElements {
-  sortOrder: number
-  footerElement: {
-    [K in LanguageOptions]: PortableTextBlock[]
-  }
-}
+export type SanityFooterElements = FOOTER_ELEMENTS_QUERY_RESULT[number]

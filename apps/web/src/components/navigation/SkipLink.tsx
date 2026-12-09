@@ -3,6 +3,7 @@ import type { TranslationObject } from '@/types/sanity/translationObject'
 import { useLanguage } from '@/util/LanguageContext/LanguageContext'
 import { styled } from '@mui/system'
 import Link from 'next/link'
+import { localized } from '@/util/helpers'
 
 const StyledLink = styled(Link)({
   color: 'white',
@@ -35,7 +36,7 @@ export const SkipLink = ({ translationContent }: { translationContent: Translati
 
   return (
     <StyledLink href='#maincontent' onClick={moveFocus}>
-      {translationContent.content[language]}
+      {localized(translationContent.content, language)}
     </StyledLink>
   )
 }

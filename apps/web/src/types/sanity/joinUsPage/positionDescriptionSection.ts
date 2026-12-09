@@ -1,9 +1,3 @@
-import type { LanguageOptions } from '@/types/language'
-import type { PortableTextBlock } from '@portabletext/types'
-import type { SanityImage } from '..'
+import type { JoinUsSanityContent } from './joinUsPageContent'
 
-export interface PositionDescriptionSection {
-  header: Record<LanguageOptions, string>
-  content: Record<LanguageOptions, PortableTextBlock>
-  descImage: SanityImage
-}
+export type PositionDescriptionSection = NonNullable<JoinUsSanityContent['positionPreface']>

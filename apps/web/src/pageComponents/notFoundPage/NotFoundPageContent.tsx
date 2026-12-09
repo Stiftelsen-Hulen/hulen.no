@@ -6,6 +6,7 @@ import { useLanguage } from '@/util/LanguageContext/LanguageContext'
 import { Stack, Typography } from '@mui/material'
 import { styled } from '@mui/system'
 import Link from 'next/link'
+import { localized } from '@/util/helpers'
 
 const TypographyAsButton = styled(Typography)({
   backgroundColor: hulen_yellow_text,
@@ -31,11 +32,11 @@ export const NotFoundPageContent = ({
       <SanityImageComponent
         imageData={notFoundImage}
         width={360}
-        alt={notFoundImage.altText[language]}
+        alt={localized(notFoundImage?.altText, language)}
       />
-      <Typography textAlign={'center'}>{infotext[language]}</Typography>
+      <Typography textAlign={'center'}>{localized(infotext, language)}</Typography>
       <Link href='/' style={{ all: 'unset', cursor: 'pointer' }}>
-        <TypographyAsButton>{backbuttonlabel[language]}</TypographyAsButton>
+        <TypographyAsButton>{localized(backbuttonlabel, language)}</TypographyAsButton>
       </Link>
     </Stack>
   )

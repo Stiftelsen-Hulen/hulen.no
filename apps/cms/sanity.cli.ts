@@ -23,4 +23,26 @@ export default defineCliConfig({
     projectId,
     dataset,
   },
+
+  // TypeScript types for the web app, made from the schemas in schemas/ (Sanity TypeGen). Two steps:
+  //
+  // 1. Schema extraction writes all schemas into one data file, schema.json in this folder (not
+  //    committed: it is recreated in seconds). `sanity dev` rewrites it after every schema change;
+  //    `sanity build` and `studio:deploy` write it once, at the end.
+  schemaExtraction: { enabled: true },
+
+  // 2. TypeGen turns schema.json into TypeScript types, in the file below. `sanity dev` regenerates
+  //    it after every schema change; build and deploy do not. The file is committed, so commit it
+  //    together with the schema change that changed it. Without `sanity dev` running, regenerate it
+  //    with `pnpm --filter hulen_cms typegen`. Never edit it by hand: the next run overwrites it.
+  //
+  //    TypeGen also reads the web app's GROQ queries (`path`, the queries wrapped in defineQuery())
+  //    and writes one result type per query into the same file. `sanity dev` does not notice when
+  //    a query in apps/web changes, so after changing a query, always run
+  //    `pnpm --filter hulen_cms typegen`.
+  typegen: {
+    enabled: true,
+    path: '../web/src/**/*.{ts,tsx}',
+    generates: '../web/src/util/sanity/sanity.types.ts',
+  },
 })

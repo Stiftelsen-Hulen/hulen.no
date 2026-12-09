@@ -15,7 +15,8 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "typecheck": "tsc",
-    "schema:validate": "sanity schemas validate"
+    "schema:validate": "sanity schemas validate",
+    "typegen": "sanity schemas extract --force && sanity typegen generate"
   },
   "dependencies": {
     "@sanity/document-internationalization": "6.3.3",

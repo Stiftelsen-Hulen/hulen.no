@@ -1,8 +1,4 @@
-import type { SupportedLanguageTypes } from '@/configs'
+// One person in the contact page's list. See index.ts in this folder.
+import type { SanityContactPageContent } from './contactPageContent'
 
-export interface ContactInfo {
-  title: Record<SupportedLanguageTypes, string>
-  name: string
-  email: string
-  phone: string
-}
+export type ContactInfo = NonNullable<SanityContactPageContent['contactList']>[number]

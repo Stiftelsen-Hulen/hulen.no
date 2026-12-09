@@ -4,6 +4,7 @@ import { useLanguage } from '@/util/LanguageContext/LanguageContext'
 import { Box, Typography } from '@mui/material'
 import Grid from '@mui/material/Grid2'
 import { TechCategory } from './components'
+import { localized } from '@/util/helpers'
 
 /**
  * Renders the content for the Tech Info page, includes:
@@ -17,15 +18,15 @@ export const TechSection = ({ content }: { content: TechInfoPageContent }) => {
     <>
       <Box sx={{ width: '100%', alignSelf: 'start', textAlign: 'center' }}>
         <Typography variant='h1' fontWeight={700} width={'100%'}>
-          {content.header[language]}
+          {localized(content.header, language)}
         </Typography>
-        <Typography variant='body1'>{content.emailDescription[language]}</Typography>
+        <Typography variant='body1'>{localized(content.emailDescription, language)}</Typography>
         <Typography variant='link' component={'a'} href={`mailto:${content.email}`}>
           {content.email}
         </Typography>
       </Box>
       <Grid container spacing='2rem' paddingY='4rem' maxWidth={'45rem'} margin={'auto'}>
-        {content.categories.map((category, i) => (
+        {(content.categories ?? []).map((category, i) => (
           <Grid size={{ xs: 12, sm: 6 }} key={i}>
             <TechCategory category={category}></TechCategory>
           </Grid>

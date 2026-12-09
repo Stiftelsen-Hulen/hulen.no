@@ -1,9 +1,10 @@
-import type { SanityNavElement } from '@/types/sanity'
+import type { SanityNavSubElement } from '@/types/sanity'
 import { useLanguage } from '@/util/LanguageContext/LanguageContext'
 import { ArrowDownward } from '@mui/icons-material'
 import { Stack } from '@mui/material'
 import type { MouseEventHandler } from 'react'
 import { LinkWrapper } from './LinkWrapper'
+import { localized } from '@/util/helpers'
 
 /**
  * Navigation Link
@@ -14,7 +15,7 @@ export const NavLink = ({
   isCurrentPath,
   onClick,
 }: {
-  navElement: SanityNavElement
+  navElement: SanityNavSubElement
   isCurrentPath: boolean
   onClick: MouseEventHandler
 }) => {
@@ -24,13 +25,13 @@ export const NavLink = ({
     <Stack alignItems='center'>
       <ArrowDownward sx={{ visibility: isCurrentPath ? 'visible' : 'hidden' }} />
       <LinkWrapper
-        href={navElement.subUrl}
+        href={navElement.subUrl ?? ''}
         variant='menuLink'
         passHref
         onClick={onClick}
         aria-current={isCurrentPath ? 'page' : undefined}
       >
-        {navElement.title[language]}
+        {localized(navElement.title, language)}
       </LinkWrapper>
     </Stack>
   )

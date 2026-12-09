@@ -79,7 +79,10 @@ export const Footer = ({ footerElements }: { footerElements: SanityFooterElement
       >
         {footerElements.map((footerElement) => (
           <StyledStack key={footerElement.sortOrder}>
-            <PortableText value={footerElement.footerElement[language]} components={serializers} />
+            <PortableText
+              value={footerElement.footerElement?.[language] ?? []}
+              components={serializers}
+            />
           </StyledStack>
         ))}
       </StyledFooterWrapper>

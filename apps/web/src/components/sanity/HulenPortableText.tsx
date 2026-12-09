@@ -9,15 +9,17 @@ import type {
 import { PortableText } from '@portabletext/react'
 import { Stack, Typography } from '@mui/material'
 import Link from 'next/link'
-import type { PortableTextBlock } from '@portabletext/types'
+import type { PortableTextBlock, TypedObject } from '@portabletext/types'
 import type { LocaleImage, SanityImage } from '@/types/sanity'
 import type { LocalePortableTextBlock } from '@/types/sanity/genericPage/genericPageProps'
 import { type ComponentProps } from 'react'
 import { SanityImageComponent } from '.'
 
+// Either the rich text field with all its languages (genericSanityPageProps), to show the current
+// language, or the rich text itself (value). Both may be empty in Sanity: then nothing is shown.
 type HulenPortableTextProps =
-  | { genericSanityPageProps: LocalePortableTextBlock; value?: never }
-  | { value: PortableTextBlock[]; genericSanityPageProps?: never }
+  | { genericSanityPageProps: LocalePortableTextBlock | null; value?: never }
+  | { value: TypedObject[] | null; genericSanityPageProps?: never }
 
 /**
  * Serializes the rich text content from a Sanity Text Block into React components.
@@ -28,8 +30,8 @@ type HulenPortableTextProps =
  */
 export function HulenPortableText(props: HulenPortableTextProps) {
   const { language } = useLanguage()
-  const blocks =
-    props.value !== undefined ? props.value : props.genericSanityPageProps[language]
+  const blocks: TypedObject[] =
+    (props.value !== undefined ? props.value : props.genericSanityPageProps?.[language]) ?? []
 
   /**
    * The serializers define the appropriate components for the different block types.
@@ -111,7 +113,7 @@ export function SanityLocaleImageComponent({
 }: {
   imageProps: PortableTextTypeComponentProps<LocaleImage>
 }) {
-  if (imageProps?.value == undefined || imageProps.value?.Image?.asset.metadata == undefined) {
+  if (imageProps?.value == undefined || imageProps.value?.Image?.asset?.metadata == undefined) {
     return <p>error rendering image, wrong config</p>
   }
 

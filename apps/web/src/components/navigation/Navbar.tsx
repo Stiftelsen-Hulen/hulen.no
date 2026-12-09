@@ -14,6 +14,7 @@ import { LanguageSelector } from '../language/LanguageSelector'
 import { SanityImageComponent } from '../sanity'
 import { NavDropDown } from './NavDropDown'
 import { NavLink } from './NavLink'
+import { localized } from '@/util/helpers'
 const LOGO_WIDTH_BASE = 143
 
 const StyledNavbarWrapper = styled('nav')({
@@ -46,7 +47,9 @@ const NavigationBar = ({ navbarElements }: { navbarElements: SanityNavBarContent
   const currentPath = usePathname()
   const { language } = useLanguage()
 
-  const renderNavBarElements = navbarElements.navElements.map((element, idx) => {
+  const navElements = navbarElements.navElements ?? []
+
+  const renderNavBarElements = navElements.map((element, idx) => {
     const isCurrentPath = element.subUrl === currentPath
 
     return (
@@ -77,7 +80,7 @@ const NavigationBar = ({ navbarElements }: { navbarElements: SanityNavBarContent
       >
         <SanityImageComponent
           imageData={navbarElements.navbarLogo}
-          alt={navbarElements.navbarLogo.altText[language]}
+          alt={localized(navbarElements.navbarLogo?.altText, language)}
         />
       </Link>
       <StyledNavLinksWrapper sx={{ justifyContent: { xs: 'end', md: 'end' } }}>
@@ -102,7 +105,7 @@ const NavigationBar = ({ navbarElements }: { navbarElements: SanityNavBarContent
         )}
       </StyledNavLinksWrapper>
       <MenuDrawer
-        navElements={navbarElements.navElements}
+        navElements={navElements}
         isOpen={isMenuDrawerOpen}
         onClose={() => setIsMenuDrawerOpen(false)}
       />

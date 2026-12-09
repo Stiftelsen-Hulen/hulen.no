@@ -1,15 +1,4 @@
-import type { SupportedLanguageTypes } from '@/configs'
-import type { LanguageOptions } from '@/types/language'
-import type { PortableTextBlock } from '@portabletext/types'
-import type { ContactInfo } from './contact'
+// The contact page (CONTACT_PAGE_QUERY). See index.ts in this folder.
+import type { CONTACT_PAGE_QUERY_RESULT } from '@/util/sanity/sanity.types'
 
-export interface SanityContactPageContent {
-  contactList: ContactInfo[]
-  booking: {
-    title: Record<SupportedLanguageTypes, string>
-    email: string
-  }
-  headerInfoBlock: {
-    [K in LanguageOptions]: PortableTextBlock[]
-  }
-}
+export type SanityContactPageContent = NonNullable<CONTACT_PAGE_QUERY_RESULT>

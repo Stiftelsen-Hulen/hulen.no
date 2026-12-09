@@ -46,5 +46,9 @@ next-env.d.ts
 .dist
 dist
 
+# All schemas as one data file, written by Sanity (`sanity dev`, `sanity build`, `typegen`). The web
+# app's types are made from it. Recreated in seconds, so not committed.
+/schema.json
+
 # Dataset backups made by scripts/dataset.ts. They hold all content, drafts included: never commit.
 /snapshots/

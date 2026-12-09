@@ -4,6 +4,7 @@ import { HulenPortableText, SanityImageComponent } from '@/components/sanity'
 import type { GuardianInfoPageContent } from '@/types/sanity/infoPages/guardianInfoPage'
 import { useLanguage } from '@/util/LanguageContext/LanguageContext'
 import { Box, Stack, Typography } from '@mui/material'
+import { localized } from '@/util/helpers'
 
 /**
  * Renders the content for the Guardian Info page, includes:
@@ -16,7 +17,7 @@ export const GuardianSection = ({ content }: { content: GuardianInfoPageContent 
   return (
     <>
       <Typography variant='h1' fontWeight={700} width={'100%'} textAlign={'center'}>
-        {content.header[language]}
+        {localized(content.header, language)}
       </Typography>
       <HulenPortableText genericSanityPageProps={content.intro} />
 
@@ -26,12 +27,12 @@ export const GuardianSection = ({ content }: { content: GuardianInfoPageContent 
       >
         <SanityImageComponent
           imageData={content.guardianImage}
-          alt={content.guardianImage.altText[language]}
+          alt={localized(content.guardianImage?.altText, language)}
           width={500}
         />
         <Stack sx={{ width: '100%' }}>
           <Typography variant='h4' fontWeight={700} width={'100%'} textAlign={'center'}>
-            {content.subHeading[language]}
+            {localized(content.subHeading, language)}
           </Typography>
           <HulenPortableText genericSanityPageProps={content.description} />
         </Stack>

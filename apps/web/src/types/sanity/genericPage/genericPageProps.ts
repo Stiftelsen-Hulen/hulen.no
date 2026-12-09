@@ -1,8 +1,8 @@
-import type { LanguageOptions } from '@/types/language'
-import type { PortableTextBlock } from '@portabletext/types'
+// The home and about pages (PAGE_PROPS_QUERY). See index.ts in this folder.
+import type { PAGE_PROPS_QUERY_RESULT } from '@/util/sanity/sanity.types'
 
-export type LocalePortableTextBlock = Record<LanguageOptions, PortableTextBlock[]>
+export type GenericPageProps = NonNullable<PAGE_PROPS_QUERY_RESULT>
 
-export interface GenericPageProps {
-  locale: LocalePortableTextBlock
-}
+// Rich text in each language: { en: [...], no: [...] }. Every rich-text field is fetched the same
+// way (RICH_TEXT in groqQueries.ts), so this type fits all of them.
+export type LocalePortableTextBlock = NonNullable<GenericPageProps['locale']>
